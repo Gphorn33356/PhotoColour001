@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before / After & AI Prompt 調色範本庫</title>
+  
+  <!-- 引入 Google Fonts & FontAwesome 圖標 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* 全域基礎樣式 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --bg-dark: #121214;
+      --bg-card: #1e1e24;
+      --accent-color: #ffd700;
+      --text-main: #ffffff;
+      --text-muted: #a0a0ab;
+      --btn-bg: #2d2d34;
+      --btn-hover: #3e3e4a;
+      --success: #10b981;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+    
+    /* 頂部標題 */
+    header {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      text-align: center;
+      position: relative;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+    header h1 span {
+      color: var(--accent-color);
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    
+    /* 範本網格系統 */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+      .presets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 每個卡片的容器 */
+    .preset-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .preset-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Before / After 影像區域 */
+    .image-showcase {
+      display: flex;
+      background: #000;
+      position: relative;
+      aspect-ratio: 16 / 9;
+    }
+    .image-showcase .img-half {
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .image-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    /* Before / After 覆蓋標籤 */
+    .badge {
+      position: absolute;
+      bottom: 12px;
+      padding: 4px 10px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .badge-before { left: 12px; }
+    .badge-after { right: 12px; }
+
+    /* 卡片內容區 */
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card-title i {
+      color: var(--accent-color);
+      font-size: 1rem;
+    }
+
+    /* Prompt 預覽文字框 */
+    .prompt-box {
+      background: #151519;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      flex-grow: 1;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-bottom: 1.25rem;
+      white-space: pre-line;
+      text-align: justify;
+    }
+
+    /* 複製 Prompt 按鈕 */
+    .btn-copy {
+      background: var(--btn-bg);
+      color: var(--text-main);
+      border: none;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+    .btn-copy:hover {
+      background: var(--btn-hover);
+    }
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+    
+    /* 彈出提示：已複製 */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translate(-50%, 100px);
+      background: var(--success);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+      z-index: 999;
+    }
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部標題區 -->
+  <header>
+    <h1>Before / After <span>AI 調色 Prompt 庫</span></h1>
+    <p>隨時預覽你的調色效果，並一鍵複製專屬 Midjourney / AI 調色 Prompt！</p>
+  </header>
+
+  <!-- 卡片網格區域 -->
+  <main class="presets-grid">
+    
+    <!-- 案例 1 -->
+    <div class="preset-card">
+      <div class="image-showcase">
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=600" alt="Bicycle Before"> <!-- 請替換為你自己的 1.png Before -->
+          <span class="badge badge-before">Before</span>
+        </div>
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=600&auto=contrast" alt="Bicycle After"> <!-- 請替換為你自己的 1.png After -->
+          <span class="badge badge-after">After</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <i class="fa-solid fa-palette"></i>
+          濃郁自然電影感
+        </div>
+        <div class="prompt-box" id="prompt-1">請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏差。將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。請照這張圖原本的樣子交付，而不是 AI 生成的藝術作品。</div>
+        <button class="btn-copy" onclick="copyPrompt('prompt-1', this)">
+          <i class="fa-regular fa-copy"></i> Copy Prompt
+        </button>
+      </div>
+    </div>
+
+    <!-- 案例 2 -->
+    <div class="preset-card">
+      <div class="image-showcase">
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600" alt="Ocean Before"> <!-- 請替換為你自己的 2.png Before -->
+          <span class="badge badge-before">Before</span>
+        </div>
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=saturate" alt="Ocean After"> <!-- 請替換為你自己的 2.png After -->
+          <span class="badge badge-after">After</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <i class="fa-solid fa-cloud-sun"></i>
+          黃昏暖調漸層
+        </div>
+        <div class="prompt-box" id="prompt-2">超寫實的黃昏雲層，看不到太陽，只有自然的天空漸層，從地平線的金黃色與柔和橘色，過渡到頭頂的粉紅、薰衣草紫與深藍色。
+請將天空壓暗約 20%，同時讓人物與前景保持明亮，帶有自然的光線與細節。加入柔和的大氣霧氣、電影感 HDR、平滑的色調過渡、濃郁自然的綠色調、微妙的光暈 (bloom)、單眼相機 (DSLR) 畫質、高階風景攝影質感、8K高解析度，自然不帶 AI 感。</div>
+        <button class="btn-copy" onclick="copyPrompt('prompt-2', this)">
+          <i class="fa-regular fa-copy"></i> Copy Prompt
+        </button>
+      </div>
+    </div>
+
+    <!-- 案例 3 -->
+    <div class="preset-card">
+      <div class="image-showcase">
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?q=80&w=600" alt="Rider Before"> <!-- 請替換為你自己的 9.png Before -->
+          <span class="badge badge-before">Before</span>
+        </div>
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?q=80&w=600&auto=contrast" alt="Rider After"> <!-- 請替換為你自己的 9.png After -->
+          <span class="badge badge-after">After</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <i class="fa-solid fa-motorcycle"></i>
+          超寫實高階單眼電影感
+        </div>
+        <div class="prompt-box" id="prompt-3">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
+        <button class="btn-copy" onclick="copyPrompt('prompt-3', this)">
+          <i class="fa-regular fa-copy"></i> Copy Prompt
+        </button>
+      </div>
+    </div>
+
+    <!-- 案例 4: 電影魔戒感 (山頂或健行) -->
+    <div class="preset-card">
+      <div class="image-showcase">
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600" alt="Mountain Before"> <!-- 請替換為你自己的 5.png/6.png Before -->
+          <span class="badge badge-before">Before</span>
+        </div>
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600&auto=contrast" alt="Mountain After"> <!-- 請替換為你自己的 5.png/6.png After -->
+          <span class="badge badge-after">After</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <i class="fa-solid fa-mountain"></i>
+          電影感《魔戒》風格
+        </div>
+        <div class="prompt-box" id="prompt-4">請將這張照片編修成電影感的《魔戒》(The Lord of the Rings) 風格，同時精確保留原本的構圖、主體、姿勢、服裝、臉部特徵、表情、相機角度、取景，以及每一個背景元素。請將光線轉換成來自自左上方的柔和日出光，帶有自然的耶穌光 (god rays)、微妙的體積光、輕柔的晨霧，以及柔和的電影感鏡頭光暈。請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18/17 Pro Smart HDR 的效果，同時保持完全照片級寫實。營造受《魔戒》啟發的沉浸式奇幻氛圍，但看起來仍要像一張真實的日出照片，而不是 AI 生成的藝術作品。</div>
+        <button class="btn-copy" onclick="copyPrompt('prompt-4', this)">
+          <i class="fa-regular fa-copy"></i> Copy Prompt
+        </button>
+      </div>
+    </div>
+
+    <!-- 案例 5: 街道與影調 -->
+    <div class="preset-card">
+      <div class="image-showcase">
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=600" alt="Street Before"> <!-- 請替換為你自己的 12.png Before -->
+          <span class="badge badge-before">Before</span>
+        </div>
+        <div class="img-half">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=600&auto=contrast" alt="Street After"> <!-- 請替換為你自己的 12.png After -->
+          <span class="badge badge-after">After</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <i class="fa-solid fa-tree"></i>
+          黃金時刻電影攝影美學
+        </div>
+        <div class="prompt-box" id="prompt-5">請為上傳的參考圖套用專業電影感調色，採用溫暖、富有氛圍感的黃金時刻電影攝影美學，營造濃郁、溫暖、大地色系的電影質感，帶有深邃的祖母綠森林綠、金黃色陽光、微妙的琥珀色亮部，以及暗沉、帶情緒感的陰影。亮部與光線部分，請在自然受光的區域加入溫暖的金黃色調，營造溫柔和黃金時刻陽光效果。但不要人為加入新的光源；讓既有的陽光帶有微微的琥珀色光暈；保留亮部細節並避免過曝；維持自然的光線過渡與真實的照明。陰影與對比部分，請以濃郁、略帶冷調的森林綠與深藍綠色底調加深陰影；在受光與陰影區域之間營造電影感對比；保持陰影細節可見，而不是把黑色壓死；透過控制得宜的對比增添微妙的深度與立體感。色調部分...</div>
+        <button class="btn-copy" onclick="copyPrompt('prompt-5', this)">
+          <i class="fa-regular fa-copy"></i> Copy Prompt
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 全域彈出通知 -->
+  <div class="toast" id="copy-toast">
+    <i class="fa-solid fa-circle-check"></i> Prompt 複製成功！
+  </div>
+
+  <!-- 一鍵複製功能邏輯 -->
+  <script>
+    function copyPrompt(elementId, btn) {
+      const promptText = document.getElementById(elementId).innerText;
+      
+      // 使用 Clipboard API 進行複製
+      navigator.clipboard.writeText(promptText).then(() => {
+        // 彈出成功 Toast 通知
+        const toast = document.getElementById('copy-toast');
+        toast.classList.add('show');
+        
+        // 改變按鈕文字與狀態
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+        btn.style.background = '#10b981';
+        btn.style.color = '#fff';
+        
+        // 2秒後還原
+        setTimeout(() => {
+          toast.classList.remove('show');
+          btn.innerHTML = originalHTML;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      }).catch(err => {
+        console.error('複製失敗: ', err);
+      });
+    }
+  </script>
+
+</body>
+</html>
