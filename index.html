@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BA 調色 Prompt 範本庫 (12 種經典風格)</title>
+  <title>Color | 我把所有的 Prompt 分享給你！</title>
   
-  <!-- 引入 Google Fonts & FontAwesome 圖標 -->
+  <!-- 引入 Google 現代字體 & FontAwesome 圖標 -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -17,66 +17,149 @@
       padding: 0;
     }
     :root {
-      --bg-dark: #121214;
-      --bg-card: #1e1e24;
-      --accent-color: #ffd700;
+      --bg-dark: #101012;
+      --bg-card: #18181c;
+      --accent-color: #f3ce32; /* 鮮黃色 Color */
       --text-main: #ffffff;
       --text-muted: #a0a0ab;
       --btn-bg: #2d2d34;
-      --btn-hover: #3e3e4a;
+      --btn-hover: #ffd700;
       --success: #10b981;
     }
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: 'Inter', 'Noto Sans TC', sans-serif;
-      padding: 2rem 1rem;
       line-height: 1.6;
     }
-    
-    /* 頂部標題 */
-    header {
-      max-width: 1200px;
-      margin: 0 auto 3rem;
-      text-align: center;
+
+    /* ❗請在此更換為你的 GitHub 使用者名稱與 Repo 儲存庫名稱❗ */
+    /* 例如：https://raw.githubusercontent.com/你的名字/你的倉庫/main/ */
+    --img-base-url: 'https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/';
+
+    /* 大主視覺封面 (Hero Banner) - 改用你 GitHub 的 000.png */
+    .hero {
       position: relative;
+      height: 100vh;
+      min-height: 600px;
+      /* 降級路徑, 你也可以在這裡直接寫死你 000.png 的完整 raw github 網址 */
+      background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(16,16,18,1)), 
+                  url('https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/000.png') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
     }
-    header h1 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.5px;
+    .hero-overlay {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
     }
-    header h1 span {
+    .hero-overlay i {
       color: var(--accent-color);
     }
-    header p {
-      color: var(--text-muted);
-      font-size: 1rem;
+    .hero h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .hero h1 {
+      font-size: 6rem;
+      font-weight: 900;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 1px;
+      max-width: 600px;
+      margin-bottom: 3rem;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.6);
     }
     
-    /* 12宮格網格系統 */
-    .presets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-      max-width: 1400px;
-      margin: 0 auto;
+    /* 滑動提示 */
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+      animation: bounce 2s infinite;
+    }
+    .scroll-down i {
+      font-size: 1.2rem;
+      color: var(--accent-color);
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
     }
 
-    /* 每個卡片的容器 */
+    /* 網頁主內容 */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-title i {
+      color: var(--accent-color);
+    }
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+
+    /* 12 宮格網格系統 */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    /* 卡片樣式 */
     .preset-card {
       background: var(--bg-card);
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 10px 25px rgba(0,0,0,0.3);
       display: flex;
       flex-direction: column;
       border: 1px solid rgba(255, 255, 255, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .preset-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       box-shadow: 0 15px 30px rgba(0,0,0,0.5);
     }
 
@@ -99,7 +182,7 @@
       object-fit: cover;
     }
     
-    /* Before / After 覆蓋標籤 */
+    /* Before / After 標籤 */
     .badge {
       position: absolute;
       bottom: 12px;
@@ -118,13 +201,13 @@
 
     /* 卡片內容區 */
     .card-body {
-      padding: 1.25rem;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
     .card-title {
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       font-weight: 600;
       margin-bottom: 0.5rem;
       display: flex;
@@ -133,40 +216,40 @@
     }
     .card-title i {
       color: var(--accent-color);
-      font-size: 0.95rem;
+      font-size: 1.05rem;
     }
     .image-origin {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
 
-    /* Prompt 預覽文字框 */
+    /* Prompt 文字區塊 */
     .prompt-box {
-      background: #151519;
+      background: #0f0f11;
       border-radius: 8px;
-      padding: 0.85rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      padding: 1rem;
+      font-size: 0.88rem;
+      color: #e4e4e7;
       border: 1px solid rgba(255, 255, 255, 0.05);
       flex-grow: 1;
-      height: 120px;
+      height: 140px;
       overflow-y: auto;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       white-space: pre-line;
       text-align: justify;
     }
 
-    /* 複製 Prompt 按鈕 */
+    /* 複製按鈕 */
     .btn-copy {
       background: var(--btn-bg);
       color: var(--text-main);
       border: none;
-      padding: 0.75rem 1.2rem;
-      border-radius: 8px;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -175,13 +258,14 @@
       transition: all 0.2s ease;
     }
     .btn-copy:hover {
-      background: var(--btn-hover);
+      background: #ffd700;
+      color: #000;
     }
     .btn-copy:active {
       transform: scale(0.98);
     }
     
-    /* 彈出提示：已複製 */
+    /* 複製成功提示 (Toast) */
     .toast {
       position: fixed;
       bottom: 2rem;
@@ -189,7 +273,7 @@
       transform: translate(-50%, 100px);
       background: var(--success);
       color: #fff;
-      padding: 0.8rem 1.5rem;
+      padding: 0.9rem 1.8rem;
       border-radius: 50px;
       font-weight: 600;
       display: flex;
@@ -204,309 +288,336 @@
       transform: translate(-50%, 0);
       opacity: 1;
     }
+    
+    /* 手機優化 */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 4rem; }
+      .hero h2 { font-size: 1.2rem; }
+      .hero p { font-size: 1rem; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- 頂部標題區 -->
-  <header>
-    <h1>BA 調色 Prompt 範本庫 <span>(共有 12 種經典風格)</span></h1>
-    <p>隨時預覽你的調色前後效果，並一鍵複製專屬的調色 Prompt！</p>
-  </header>
-
-  <!-- 卡片網格區域 -->
-  <main class="presets-grid">
+  <!-- 大主視覺封面 (以 GitHub 的 000.png 當底) -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <span>@pb_design_lab</span>
+    </div>
+    <h2>底下留言：</h2>
+    <h1>Color</h1>
+    <p>我把所有的 Prompt 分享給你！</p>
     
-    <!-- 卡片 1 (腳踏車 1.png / 3.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400" alt="Bicycle Before">
-          <span class="badge badge-before">Before</span>
-        </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&auto=contrast" alt="Bicycle After">
-          <span class="badge badge-after">After</span>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-palette"></i> 濃郁自然電影感</div>
-        <div class="image-origin">來源：腳踏車 1.png / 3.png</div>
-        <div class="prompt-box" id="prompt-1">請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。請照這張圖原本的樣子交付，而不是 AI 生成的藝術作品。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-1', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
+    <a href="#presets" class="scroll-down">
+      <span>往下探索 12 款 AI 濾鏡</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
 
-    <!-- 卡片 2 (海中人影 2.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400" alt="Ocean Before">
-          <span class="badge badge-before">Before</span>
+  <!-- 範本庫展示區 -->
+  <div class="container" id="presets">
+    <h2 class="section-title">
+      <i class="fa-solid fa-fire"></i>
+      人氣調色範本庫 (BA 12宮格)
+    </h2>
+    <p class="section-subtitle">點擊下方任一範例卡片的 <strong>Copy Prompt</strong> 即可快速複製 AI 調色指令</p>
+
+    <!-- 12宮格網格 -->
+    <main class="presets-grid">
+      
+      <!-- 卡片 001 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <!-- 直接代入 GitHub 專屬 raw 網址 (為Before/After示意，各對比皆以此類推) -->
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/001_before.png" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/001_after.png" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400&auto=saturate" alt="Ocean After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-palette"></i> 濃郁自然電影感</div>
+          <div class="image-origin">編號：001.png</div>
+          <div class="prompt-box" id="prompt-1">請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。請照這張圖原本的樣子交付，而不是 AI 生成的藝術作品。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-1', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-cloud-sun"></i> 黃昏暖調漸層</div>
-        <div class="image-origin">來源：海中人影 2.png</div>
-        <div class="prompt-box" id="prompt-2">超寫實的黃昏雲層，看不到太陽，只有自然的天空漸層，從地平線的金黃色與柔和橘色，過渡到頭頂的粉紅、薰衣草紫與深藍色。
+
+      <!-- 卡片 002 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/002_before.png" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/002_after.png" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400&auto=saturate'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-cloud-sun"></i> 黃昏暖調漸層</div>
+          <div class="image-origin">編號：002.png</div>
+          <div class="prompt-box" id="prompt-2">超寫實的黃昏雲層，看不到太陽，只有自然的天空漸層，從地平線的金黃色與柔和橘色，過渡到頭頂的粉紅、薰衣草紫與深藍色。
 請將天空壓暗約 20%，同時讓人物與前景保持明亮，帶有自然的光線與細節。加入柔和的大氣霧氣、電影感 HDR、平滑的色調過渡、濃郁自然的綠色調、微妙的光暈 (bloom)、單眼相機 (DSLR) 畫質、高階風景攝影質感、8K高解析度，自然不帶 AI 感。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-2', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
+          <button class="btn-copy" onclick="copyPrompt('prompt-2', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
+        </div>
       </div>
-    </div>
 
-    <!-- 卡片 3 (海邊小孩 4.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=400" alt="Beach Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 003 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/003_before.png" onerror="this.src='https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/003_after.png" onerror="this.src='https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=400&auto=contrast" alt="Beach After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-camera"></i> 街頭騎行高級調色</div>
+          <div class="image-origin">編號：003.png</div>
+          <div class="prompt-box" id="prompt-3">請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。請照這張圖原本的樣子交付，而不是 AI 生成的藝術作品。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-3', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-camera"></i> 高階單眼電影感</div>
-        <div class="image-origin">來源：海邊小孩 4.png</div>
-        <div class="prompt-box" id="prompt-3">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-3', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 4 (山頂 5.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=400" alt="Mountain Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 004 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/004_before.png" onerror="this.src='https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/004_after.png" onerror="this.src='https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=400&auto=contrast" alt="Mountain After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-water"></i> 海邊浪花高階質感</div>
+          <div class="image-origin">編號：004.png</div>
+          <div class="prompt-box" id="prompt-4">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-4', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-mountain"></i> 電影感《魔戒》風格 A</div>
-        <div class="image-origin">來源：山頂 5.png</div>
-        <div class="prompt-box" id="prompt-4">請將這張照片編修成電影感的《魔戒》(The Lord of the Rings) 風格，同時精確保留原本的構圖、主體、姿勢、服裝、臉部特徵、表情、相機角度、取景，以及每一個背景元素。請將光線轉換成來自自左上方的柔和日出光，帶有自然的耶穌光 (god rays)、微妙的體積光、輕柔的晨霧，以及柔和的電影感鏡頭光暈。請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。營造受《魔戒》啟發的沉浸式奇幻氛圍，但看起來仍要像一張真實的日出照片，而不是 AI 生成的藝術作品。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-4', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 5 (山頂健行 6.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=400" alt="Mountain Hike Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 005 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/005_before.png" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/005_after.png" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=400&auto=contrast" alt="Mountain Hike After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-mountain"></i> 電影感《魔戒》風格 A</div>
+          <div class="image-origin">編號：005.png</div>
+          <div class="prompt-box" id="prompt-5">請將這張照片編修成電影感的《魔戒》(The Lord of the Rings) 風格，同時精確保留原本的構圖、主體、姿勢、服裝、臉部特徵、表情、相機角度、取景，以及每一個背景元素。請將光線轉換成來自自左上方的柔和日出光，帶有自然的耶穌光 (god rays)、微妙的體積光、輕柔的晨霧，以及柔和的電影感鏡頭光暈。請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。營造受《魔戒》啟發的沉浸式奇幻氛圍，但看起來仍要像一張真實的日出照片，而不是 AI 生成的藝術作品。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-5', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-mountain-sun"></i> 電影感《魔戒》風格 B</div>
-        <div class="image-origin">來源：山頂健行 6.png</div>
-        <div class="prompt-box" id="prompt-5">請將這張照片編修成電影感的《魔戒》(The Lord of the Rings) 風格，同時精確保留原本的構圖、主體、姿勢、服裝、臉部特徵、表情、相機角度、取景，以及每一個背景元素。請將光線轉換成來自自左上方的柔和日出光，帶有自然的耶穌光 (god rays)、微妙的體積光、輕柔的晨霧，以及柔和的電影感鏡頭光暈。請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 17 Pro Smart HDR 的效果，同時保持完全照片級寫實。營造受《魔戒》啟發的沉浸式奇幻氛圍，但看起來仍要像一張真實的日出照片，而不是 AI 生成的藝術作品。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-5', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 6 (天橋騎士 7.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&blur=2" alt="Bridge Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 006 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/006_before.png" onerror="this.src='https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/006_after.png" onerror="this.src='https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&auto=contrast" alt="Bridge After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-mountain-sun"></i> 電影感《魔戒》風格 B</div>
+          <div class="image-origin">編號：006.png</div>
+          <div class="prompt-box" id="prompt-6">請將這張照片編修成電影感的《魔戒》(The Lord of the Rings) 風格，同時精確保留原本的構圖、主體、姿勢、服裝、臉部特徵、表情、相機角度、取景，以及每一個背景元素。請將光線轉換成來自自左上方的柔和日出光，帶有自然的耶穌光 (god rays)、微妙的體積光、輕柔的晨霧，以及柔和的電影感鏡頭光暈。請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 17 Pro Smart HDR 的效果，同時保持完全照片級寫實。營造受《魔戒》啟發的沉浸式奇幻氛圍，但看起來仍要像一張真實的日出照片，而不是 AI 生成的藝術作品。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-6', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-brands fa-apple"></i> iPhone 18 Pro 自然寫實</div>
-        <div class="image-origin">來源：天橋騎士 7.png</div>
-        <div class="prompt-box" id="prompt-6">請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。請照這張圖原本的樣子交付，而不是 AI 生成的藝術作品。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-6', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 7 (海灘 8.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=400" alt="Beach Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 007 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/007_before.png" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&blur=2'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/007_after.png" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=400&auto=contrast" alt="Beach After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-brands fa-apple"></i> iPhone 自然寫實</div>
+          <div class="image-origin">編號：007.png</div>
+          <div class="prompt-box" id="prompt-7">請套用濃郁自然的調色，呈現深邃的綠色、溫暖的黃金時刻亮部、乾淨的藍天、準確的膚色，以及柔和的中性陰影，沒有橘色或黃色偏色。請將動態範圍、局部對比、質感與細節提升到 iPhone 18 Pro Smart HDR 的效果，同時保持完全照片級寫實。請照這張圖原本的樣子交付，而不是 AI 生成的藝術作品。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-7', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-water"></i> 浪花與沙灘</div>
-        <div class="image-origin">來源：海灘 8.png</div>
-        <div class="prompt-box" id="prompt-7">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-7', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 8 (重機 9.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=400" alt="Moto Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 008 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/008_before.png" onerror="this.src='https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/008_after.png" onerror="this.src='https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=400&auto=contrast" alt="Moto After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-water"></i> 浪花與沙灘</div>
+          <div class="image-origin">編號：008.png</div>
+          <div class="prompt-box" id="prompt-8">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-8', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-motorcycle"></i> 重機公路電影</div>
-        <div class="image-origin">來源：重機 9.png</div>
-        <div class="prompt-box" id="prompt-8">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-8', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 9 (高架橋 11.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400" alt="Bridge Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 009 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/009_before.png" onerror="this.src='https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/009_after.png" onerror="this.src='https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&auto=contrast" alt="Bridge After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-motorcycle"></i> 重機公路電影</div>
+          <div class="image-origin">編號：009.png</div>
+          <div class="prompt-box" id="prompt-9">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-9', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-bridge"></i> 高架橋幾何</div>
-        <div class="image-origin">來源：高架橋 11.png</div>
-        <div class="prompt-box" id="prompt-9">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-9', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 10 (街道雙人單車 12.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=400" alt="Street Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 010 (以橋樑示意高架橋) -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/010_before.png" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/010_after.png" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=400&auto=contrast" alt="Street After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-bridge"></i> 高架橋幾何</div>
+          <div class="image-origin">編號：010.png</div>
+          <div class="prompt-box" id="prompt-10">請將這張照片轉換成令人驚豔、超寫實的高階專業單眼相機 (DSLR) 照片，搭配高級的電影感調色。請套用濃郁鮮明的色彩、深沉自然的對比、極度銳利清晰的細節、強化的質感紋理、平衡的 HDR 光線、鮮豔的天空、翠綠飽滿的綠色、溫暖的亮部與乾淨的暗部。打造高級的 Lightroom 風格成品，具備出色的清晰度、動態範圍與自然景深層次。讓畫面具有強烈的視覺衝擊、色彩繽紛，看起來像專業拍攝，但不顯得人工或過度修圖。保留原本的主體、人物特徵、物件、構圖與相機角度。不要新增或移除任何東西。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-10', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-tree"></i> 黃金時刻電影攝影</div>
-        <div class="image-origin">來源：街道雙人單車 12.png</div>
-        <div class="prompt-box" id="prompt-10">請為上傳的參考圖套用專業電影感調色，採用溫暖、富有氛圍感的黃金時刻電影攝影美學，營造濃郁、溫暖、大地色系的電影質感，帶有深邃的祖母綠森林綠、金黃色陽光、微妙的琥珀色亮部，以及暗沉、帶情緒感的陰影。亮部與光線部分，請在自然受光區域加入溫暖的金黃色調，營造溫柔和黃金時刻陽光效果。不要人為加入新的光源；讓既有的陽光帶有微微的琥珀色光暈；保留亮部細節並避免過曝；維持自然的光線過渡與真實的照明。陰影與對比部分，請以濃郁、略帶冷調的森林綠與深藍綠色底調加深陰影；在受光與陰影區域之間營造電影感對比；保持陰影細節可見，而不是把黑色壓死；透過控制得宜的對比增添微妙的深度與立體感。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-10', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 11 (階梯 13.png) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1481277542470-605612bd2d61?q=80&w=400" alt="Stairs Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 011 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/011_before.png" onerror="this.src='https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/011_after.png" onerror="this.src='https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1481277542470-605612bd2d61?q=80&w=400&auto=contrast" alt="Stairs After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-tree"></i> 黃金時刻雙人單車</div>
+          <div class="image-origin">編號：011.png</div>
+          <div class="prompt-box" id="prompt-11">請為上傳的參考圖套用專業電影感調色，採用溫暖、富有氛圍感的黃金時刻電影攝影美學，營造濃郁、溫暖、大地色系的電影質感，帶有深邃的祖母綠森林綠、金黃色陽光、微妙的琥珀色亮部，以及暗沉、帶情緒感的陰影。亮部與光線部分，請在自然受光區域加入溫暖的金黃色調，營造溫柔和黃金時刻陽光效果。不要人為加入新的光源；讓既有的陽光帶有微微的琥珀色光暈；保留亮部細節並避免過曝；維持自然的光線過渡與真實的照明。陰影與對比部分，請以濃郁、略帶冷調的森林綠與深藍綠色底調加深陰影；在受光與陰影區域之間營造電影感對比；保持陰影細節可見，而不是把黑色壓死；透過控制得宜的對比增添深度。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-11', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-stairs"></i> 暖調日光街景</div>
-        <div class="image-origin">來源：階梯 13.png</div>
-        <div class="prompt-box" id="prompt-11">請為上傳的參考圖套用專業電影感調色，採用溫暖、富有氛圍感的黃金時刻電影攝影美學，營造濃郁、溫暖、大地色系的電影質感，帶有深邃的祖母綠森林綠、金黃色陽光、微妙的琥珀色亮部，以及暗沉、帶情緒感的陰影。亮部與光線部分，請在自然受光區域加入溫暖的金黃色調，營造溫柔和黃金時刻陽光效果。不要人為加入新的光源；讓既有的陽光帶有微微的琥珀色光暈；保留亮部細節並避免過曝；維持自然的光線過渡與真實的照明。陰影與對比部分，請以濃郁、略帶冷調的森林綠與深藍綠色底調加深陰影；在受光與陰影區域之間營造電影感對比；保持陰影細節可見，而不是把黑色壓死。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-11', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-    <!-- 卡片 12 (追加卡片 - 復古風格) -->
-    <div class="preset-card">
-      <div class="image-showcase">
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=400" alt="Retro Before">
-          <span class="badge badge-before">Before</span>
+      <!-- 卡片 012 -->
+      <div class="preset-card">
+        <div class="image-showcase">
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/012_before.png" onerror="this.src='https://images.unsplash.com/photo-1481277542470-605612bd2d61?q=80&w=400'" alt="Before">
+            <span class="badge badge-before">Before</span>
+          </div>
+          <div class="img-half">
+            <img src="https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/012_after.png" onerror="this.src='https://images.unsplash.com/photo-1481277542470-605612bd2d61?q=80&w=400&auto=contrast'" alt="After">
+            <span class="badge badge-after">After</span>
+          </div>
         </div>
-        <div class="img-half">
-          <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=400&auto=contrast" alt="Retro After">
-          <span class="badge badge-after">After</span>
+        <div class="card-body">
+          <div class="card-title"><i class="fa-solid fa-stairs"></i> 階梯暖調街景</div>
+          <div class="image-origin">編號：012.png</div>
+          <div class="prompt-box" id="prompt-12">請為上傳的參考圖套用專業電影感調色，採用溫暖、富有氛圍感的黃金時刻電影攝影美學，營造濃郁、溫暖、大地色系的電影質感，帶有深邃的祖母綠森林綠、金黃色陽光、微妙的琥珀色亮部，以及暗沉、帶情緒感的陰影。亮部與光線部分，請在自然受光區域加入溫暖的金黃色調，營造溫柔和黃金時刻陽光效果。不要人為加入新的光源；讓既有的陽光帶有微微的琥珀色光暈；保留亮部細節並避免過曝；維持自然的光線過渡與真實的照明。陰影與對比部分，請以濃郁、略帶冷調的森林綠與深藍綠色底調加深陰影；在受光與陰影區域之間營造電影感對比；保持陰影細節可見，而不是把黑色壓死。</div>
+          <button class="btn-copy" onclick="copyPrompt('prompt-12', this)">
+            <i class="fa-regular fa-copy"></i> Copy Prompt
+          </button>
         </div>
       </div>
-      <div class="card-body">
-        <div class="card-title"><i class="fa-solid fa-film"></i> 復古膠片風格</div>
-        <div class="image-origin">來源：追加經典街景</div>
-        <div class="prompt-box" id="prompt-12">請為這張照片套用復古底片(Vintage Film)與街頭紀實美學調色，呈現溫暖而帶有微小顆粒感的顆粒紋理，特別強化黃色、橙色與暗綠色的色調。降低數位過銳感，讓暗部帶有稍微褪色(faded shadow)的質感，亮部溫和過渡而不刺眼。保留街景原本的主體、行人的自然輪廓、車輛與建築的歷史痕跡，不要加入任何不屬於原圖的現代物件或干擾。</div>
-        <button class="btn-copy" onclick="copyPrompt('prompt-12', this)">
-          <i class="fa-regular fa-copy"></i> Copy Prompt
-        </button>
-      </div>
-    </div>
 
-  </main>
+    </main>
+  </div>
 
-  <!-- 全域彈出通知 -->
+  <!-- 全域彈出成功通知 (Toast) -->
   <div class="toast" id="copy-toast">
     <i class="fa-solid fa-circle-check"></i> Prompt 複製成功！
   </div>
 
-  <!-- 一鍵複製功能邏輯 -->
+  <!-- JS: 一鍵複製 -->
   <script>
     function copyPrompt(elementId, btn) {
       const promptText = document.getElementById(elementId).innerText;
       
-      // 使用 Clipboard API 進行複製
+      // 使用原生 Clipboard API 進行複製
       navigator.clipboard.writeText(promptText).then(() => {
-        // 彈出成功 Toast 通知
+        // 彈出 Toast
         const toast = document.getElementById('copy-toast');
         toast.classList.add('show');
         
-        // 改變按鈕文字與狀態
+        // 改變點擊按鈕狀態
         const originalHTML = btn.innerHTML;
-        btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> 已複製`;
         btn.style.background = '#10b981';
         btn.style.color = '#fff';
         
-        // 2秒後還原
+        // 2 秒後還原
         setTimeout(() => {
           toast.classList.remove('show');
           btn.innerHTML = originalHTML;
@@ -521,4 +632,3 @@
 
 </body>
 </html>
-
